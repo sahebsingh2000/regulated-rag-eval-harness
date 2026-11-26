@@ -1,3 +1,8 @@
-"""Regulated Multi-Tenant RAG & Evaluation Harness."""
+"""Regulated Multi-Tenant RAG & Evaluation Platform.
 
-__version__ = "1.0.0"
+A production-grade, multi-tenant Retrieval-Augmented Generation (RAG) service
+with LangGraph state-machine orchestration, PostgreSQL + pgvector Row-Level
+Security, PII redaction, and an automated 20-case CI/CD evaluation harness.
+"""
+
+__version__ = "2.0.0"

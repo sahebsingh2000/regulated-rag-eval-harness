@@ -1,11 +1,22 @@
+"""Strict Pydantic v2 request/response/evaluation schemas.
+
+Every type here forms the contract between the API layer, the LangGraph agent,
+the retriever, and the evaluation harness. Fields use constrained types so
+invalid payloads are rejected at the boundary before any business logic runs.
+"""
+
 from typing import Dict, List, Optional
+
 from pydantic import BaseModel, Field
 
 
 class UserContext(BaseModel):
-    user_id: str = Field(..., min_length=1)
-    tenant_id: str = Field(..., min_length=1)
-    role: str = Field(..., min_length=1)
+    """Identifies who is making the request — the triple (user, tenant, role)
+    that every security check in the pipeline reads."""
+
+    user_id: str = Field(..., min_length=1, description="Unique identifier of the requesting user")
+    tenant_id: str = Field(..., min_length=1, description="Organisation/tenant boundary (e.g. tenant_pharma)")
+    role: str = Field(..., min_length=1, description="RBAC role within the tenant (e.g. analyst, compliance_officer)")
 
 
 class DocumentChunk(BaseModel):

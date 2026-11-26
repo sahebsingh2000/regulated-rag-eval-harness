@@ -1,11 +1,30 @@
+# Python
 __pycache__/
 *.py[cod]
-.pytest_cache/
-.venv/
-venv/
-.env
 *.egg-info/
 dist/
 build/
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Testing / CI artifacts
+.pytest_cache/
 eval_report.json
+htmlcov/
+.coverage
+
+# Secrets — NEVER commit
+.env
+
+# OS / misc
+.DS_Store
+Thumbs.db
 *.zip
