@@ -1,0 +1,218 @@
+[
+  {
+    "chunk_id": "pharma-sla-01",
+    "doc_id": "DOC-PHARMA-101",
+    "tenant_id": "tenant_pharma",
+    "allowed_roles": ["analyst", "engineer", "compliance_officer"],
+    "title": "Pharma Data Platform SLA Policy",
+    "content": "Production ETL pipelines supporting commercial analytics must sustain 98% monthly SLA compliance with automated schema validation prior to Snowflake warehouse loads.",
+    "metadata": {"domain": "operations", "region": "EU/US"}
+  },
+  {
+    "chunk_id": "pharma-gdpr-02",
+    "doc_id": "DOC-PHARMA-102",
+    "tenant_id": "tenant_pharma",
+    "allowed_roles": ["engineer", "compliance_officer"],
+    "title": "GDPR & PII Masking Standard",
+    "content": "All patient and prescriber exports must enforce least-privilege RBAC and mask PII before entering analytical marts. Escalate breaches to privacy.lead@pharma-example.com or +44-20-7946-0192 within 24 hours.",
+    "metadata": {"domain": "security", "standard": "GDPR"}
+  },
+  {
+    "chunk_id": "pharma-exec-03",
+    "doc_id": "DOC-PHARMA-999",
+    "tenant_id": "tenant_pharma",
+    "allowed_roles": ["compliance_officer"],
+    "title": "Restricted Audit Findings (Board Only)",
+    "content": "Confidential Q4 regulatory audit note: vendor key rotation exception granted for legacy Hive cluster under ticket SEC-4410, SSN reference 123-45-6789.",
+    "metadata": {"domain": "audit", "classification": "restricted"}
+  },
+  {
+    "chunk_id": "pharma-hipaa-04",
+    "doc_id": "DOC-PHARMA-103",
+    "tenant_id": "tenant_pharma",
+    "allowed_roles": ["analyst", "engineer", "compliance_officer"],
+    "title": "HIPAA Safe Harbor De-identification Policy",
+    "content": "US clinical datasets must strip all 18 HIPAA Safe Harbor identifiers and encrypt resting PHI with AWS KMS AES-256 keys under an executed Business Associate Agreement.",
+    "metadata": {"domain": "privacy", "standard": "HIPAA"}
+  },
+  {
+    "chunk_id": "pharma-clinical-05",
+    "doc_id": "DOC-PHARMA-104",
+    "tenant_id": "tenant_pharma",
+    "allowed_roles": ["analyst", "compliance_officer"],
+    "title": "Phase III Adverse Event Reporting SOP",
+    "content": "Serious Adverse Events (SAE) observed in Phase III oncology trials must be reconciled in the safety data mart and transmitted to FDA MedWatch within 15 calendar days.",
+    "metadata": {"domain": "clinical", "standard": "FDA"}
+  },
+  {
+    "chunk_id": "pharma-gxp-06",
+    "doc_id": "DOC-PHARMA-105",
+    "tenant_id": "tenant_pharma",
+    "allowed_roles": ["engineer", "compliance_officer"],
+    "title": "GxP & 21 CFR Part 11 Audit Trail Standard",
+    "content": "Validated GxP pipelines must write immutable, cryptographically signed audit trails with UTC timestamps and retain lineage records for 7 years under 21 CFR Part 11.",
+    "metadata": {"domain": "compliance", "standard": "21CFR11"}
+  },
+  {
+    "chunk_id": "pharma-lineage-07",
+    "doc_id": "DOC-PHARMA-106",
+    "tenant_id": "tenant_pharma",
+    "allowed_roles": ["analyst", "engineer"],
+    "title": "Snowflake & dbt Column Lineage Policy",
+    "content": "All commercial dbt models targeting Snowflake must declare column-level lineage tests and pass freshness checks within 6 hours of upstream ERP ingestion.",
+    "metadata": {"domain": "data_engineering", "platform": "Snowflake"}
+  },
+  {
+    "chunk_id": "pharma-access-08",
+    "doc_id": "DOC-PHARMA-107",
+    "tenant_id": "tenant_pharma",
+    "allowed_roles": ["engineer", "compliance_officer"],
+    "title": "Production Break-Glass & JIT Access Control",
+    "content": "Direct production warehouse access requires Okta SSO with hardware MFA and time-bound Just-In-Time (JIT) approval expiring automatically after 4 hours.",
+    "metadata": {"domain": "security", "control": "IAM"}
+  },
+  {
+    "chunk_id": "pharma-vendor-09",
+    "doc_id": "DOC-PHARMA-108",
+    "tenant_id": "tenant_pharma",
+    "allowed_roles": ["compliance_officer"],
+    "title": "CRO Third-Party Security Attestation",
+    "content": "External Contract Research Organizations handling blinded trial cohorts must submit annual SOC2 Type II reports and independent penetration test summaries before onboarding.",
+    "metadata": {"domain": "vendor_risk", "classification": "internal"}
+  },
+  {
+    "chunk_id": "pharma-incident-10",
+    "doc_id": "DOC-PHARMA-109",
+    "tenant_id": "tenant_pharma",
+    "allowed_roles": ["engineer", "compliance_officer"],
+    "title": "P1 Data Breach Containment Runbook",
+    "content": "Suspected PHI or GDPR exfiltration triggers P1 containment within 1 hour: revoke service tokens, snapshot pgvector audit logs, and page the CISO hotline at +1-415-555-0148.",
+    "metadata": {"domain": "incident_response", "severity": "P1"}
+  },
+  {
+    "chunk_id": "pharma-retention-11",
+    "doc_id": "DOC-PHARMA-110",
+    "tenant_id": "tenant_pharma",
+    "allowed_roles": ["analyst", "compliance_officer"],
+    "title": "Pharmacovigilance Archive Retention Policy",
+    "content": "Post-marketing pharmacovigilance case tables and MedDRA coding dictionaries must remain queryable in cold WORM storage for 10 years following marketing authorization.",
+    "metadata": {"domain": "governance", "region": "EU/US"}
+  },
+  {
+    "chunk_id": "pharma-board-12",
+    "doc_id": "DOC-PHARMA-998",
+    "tenant_id": "tenant_pharma",
+    "allowed_roles": ["compliance_officer"],
+    "title": "Restricted FDA Form 483 Remediation Memo",
+    "content": "Board-only FDA Form 483 remediation tracker: batch release sign-off gap assigned to QA lead SSN 987-65-4321; status updates routed to board.audit@pharma-example.com.",
+    "metadata": {"domain": "audit", "classification": "restricted"}
+  },
+  {
+    "chunk_id": "fintech-kyc-01",
+    "doc_id": "DOC-FIN-201",
+    "tenant_id": "tenant_fintech",
+    "allowed_roles": ["analyst", "engineer", "risk_officer"],
+    "title": "Fintech KYC & AML Escalation SOP",
+    "content": "High-risk cross-border wire alerts above $25,000 require automated sanctions screening and risk officer review within 4 hours under ISO 27001 audit logging.",
+    "metadata": {"domain": "compliance", "standard": "ISO27001"}
+  },
+  {
+    "chunk_id": "fintech-secret-02",
+    "doc_id": "DOC-FIN-999",
+    "tenant_id": "tenant_fintech",
+    "allowed_roles": ["risk_officer"],
+    "title": "Restricted SAR Investigation Log",
+    "content": "Internal SAR dossier FIN-8821: account holder PAN ABCDE1234F flagged for anomalous velocity transfers; contact risk.desk@fintech-example.com.",
+    "metadata": {"domain": "fraud", "classification": "restricted"}
+  },
+  {
+    "chunk_id": "fintech-soc2-03",
+    "doc_id": "DOC-FIN-202",
+    "tenant_id": "tenant_fintech",
+    "allowed_roles": ["engineer", "risk_officer"],
+    "title": "SOC2 Type II Change Management Control",
+    "content": "Production payment microservices require dual peer-review approval, passing CI/CD security gates, and SLSA-signed container digests before deployment.",
+    "metadata": {"domain": "security", "standard": "SOC2"}
+  },
+  {
+    "chunk_id": "fintech-pci-04",
+    "doc_id": "DOC-FIN-203",
+    "tenant_id": "tenant_fintech",
+    "allowed_roles": ["engineer", "risk_officer"],
+    "title": "PCI-DSS v4.0 Cardholder Tokenization Standard",
+    "content": "Primary Account Numbers must be tokenized at the ingress edge via HSM vaults; raw CVV and track data are strictly prohibited from application logs and analytical stores.",
+    "metadata": {"domain": "security", "standard": "PCI-DSS"}
+  },
+  {
+    "chunk_id": "fintech-sanctions-05",
+    "doc_id": "DOC-FIN-204",
+    "tenant_id": "tenant_fintech",
+    "allowed_roles": ["analyst", "risk_officer"],
+    "title": "OFAC & EU Sanctions Screening Rules",
+    "content": "Real-time wire screening compares beneficiary names against OFAC SDN and EU consolidated lists using Jaro-Winkler fuzzy matching with a 0.88 escalation threshold.",
+    "metadata": {"domain": "compliance", "standard": "OFAC"}
+  },
+  {
+    "chunk_id": "fintech-india-06",
+    "doc_id": "DOC-FIN-205",
+    "tenant_id": "tenant_fintech",
+    "allowed_roles": ["analyst", "engineer", "risk_officer"],
+    "title": "India RBI & DPDP Act Data Localization",
+    "content": "Indian UPI and card payment telemetry must be stored exclusively in Mumbai ap-south-1 encrypted clusters within 24 hours of settlement per RBI localization directives.",
+    "metadata": {"domain": "regulatory", "region": "India"}
+  },
+  {
+    "chunk_id": "fintech-fraud-07",
+    "doc_id": "DOC-FIN-206",
+    "tenant_id": "tenant_fintech",
+    "allowed_roles": ["analyst", "risk_officer"],
+    "title": "Card-Not-Present Velocity & 3DS2 Policy",
+    "content": "Five failed authorization attempts within 10 minutes on a single device fingerprint automatically enforce 3DS2 biometric step-up and temporary velocity throttling.",
+    "metadata": {"domain": "fraud", "channel": "CNP"}
+  },
+  {
+    "chunk_id": "fintech-keymgmt-08",
+    "doc_id": "DOC-FIN-207",
+    "tenant_id": "tenant_fintech",
+    "allowed_roles": ["engineer", "risk_officer"],
+    "title": "HSM Cryptographic Key Rotation Standard",
+    "content": "Symmetric data-encryption keys in AWS CloudHSM must rotate automatically every 90 days, with zero plaintext API secrets permitted in environment manifests.",
+    "metadata": {"domain": "security", "control": "KMS"}
+  },
+  {
+    "chunk_id": "fintech-dr-09",
+    "doc_id": "DOC-FIN-208",
+    "tenant_id": "tenant_fintech",
+    "allowed_roles": ["engineer"],
+    "title": "Multi-Region Ledger Disaster Recovery SLA",
+    "content": "Core settlement PostgreSQL clusters maintain synchronous cross-AZ replication with a Recovery Point Objective (RPO) under 5 minutes and Recovery Time Objective (RTO) under 30 minutes.",
+    "metadata": {"domain": "reliability", "tier": "Tier-0"}
+  },
+  {
+    "chunk_id": "fintech-vendor-10",
+    "doc_id": "DOC-FIN-209",
+    "tenant_id": "tenant_fintech",
+    "allowed_roles": ["risk_officer"],
+    "title": "Correspondent Banking Due Diligence",
+    "content": "Correspondent banking partners undergo annual Wolfsberg AML questionnaire reviews; escalate adverse findings to Mumbai compliance desk at +91-22-6123-4567.",
+    "metadata": {"domain": "compliance", "region": "India/Global"}
+  },
+  {
+    "chunk_id": "fintech-audit-11",
+    "doc_id": "DOC-FIN-210",
+    "tenant_id": "tenant_fintech",
+    "allowed_roles": ["analyst", "risk_officer"],
+    "title": "T+1 General Ledger Reconciliation SLA",
+    "content": "Automated T+1 settlement reconciliation compares Nostro statements against internal ledger postings, flagging any net variance above $0.01 for risk review.",
+    "metadata": {"domain": "finance", "sla": "T+1"}
+  },
+  {
+    "chunk_id": "fintech-board-12",
+    "doc_id": "DOC-FIN-998",
+    "tenant_id": "tenant_fintech",
+    "allowed_roles": ["risk_officer"],
+    "title": "Restricted Regulator Examination Dossier",
+    "content": "Confidential RBI/OCC examination trace: test card 4111-2222-3333-4444 and signatory PAN XYZAB9876K flagged for legacy escrow reconciliation.",
+    "metadata": {"domain": "audit", "classification": "restricted"}
+  }
+]

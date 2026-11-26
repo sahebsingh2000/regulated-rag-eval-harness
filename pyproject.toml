@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "regulated-rag-eval-harness"
+version = "1.0.0"
+description = "Multi-tenant, RBAC-scoped RAG service with PII redaction and CI/CD evaluation gates"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.92.0",
+    "uvicorn>=0.17.6",
+    "pydantic>=1.10.4",
+    "httpx>=0.23.3",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
