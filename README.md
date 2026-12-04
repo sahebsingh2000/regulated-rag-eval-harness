@@ -2,7 +2,7 @@
 
 [![CI & RAG Eval Quality Gate](https://github.com/sahebsingh2000/regulated-rag-eval-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/sahebsingh2000/regulated-rag-eval-harness/actions/workflows/ci.yml)
 
-A production-grade, multi-tenant **Retrieval-Augmented Generation (RAG)** platform and **CI/CD evaluation harness** designed for regulated enterprise domains (pharma, financial services, compliance). It orchestrates queries through a **LangGraph `StateGraph`**, enforces **tenant + role-based access control (RBAC)** across application and **PostgreSQL + pgvector Row-Level Security (RLS)** layers, redacts PII before responses leave the boundary, supports raw/PDF document ingestion, and blocks deploys automatically via a `--strict` 20-case evaluation quality gate.
+A multi-tenant **Retrieval-Augmented Generation (RAG)** service and **CI/CD evaluation harness** for regulated data (pharma, financial services, compliance). It orchestrates queries through a **LangGraph `StateGraph`**, enforces **tenant + role-based access control (RBAC)** across application and **PostgreSQL + pgvector Row-Level Security (RLS)** layers, applies deterministic PII redaction before responses leave the boundary, supports raw/PDF document ingestion, and blocks merges automatically via a `--strict` 20-case evaluation gate in CI (running in mock mode).
 
 ---
 
@@ -68,15 +68,16 @@ python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 # Windows PowerShell: .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+pip install -e . --no-deps
 
 # Run unit & API integration tests
-PYTHONPATH=src pytest -v
+pytest -v
 
-# Run the automated 20-case evaluation & security quality gate
-PYTHONPATH=src python -m regulated_rag.eval_harness --strict --report-out eval_report.json
+# Run the automated 20-case evaluation & security gate (mock mode)
+python -m regulated_rag.eval_harness --strict --report-out eval_report.json
 
 # Start the FastAPI server
-PYTHONPATH=src uvicorn regulated_rag.api:app --reload
+uvicorn regulated_rag.api:app --reload
 
 # Launch the interactive Streamlit demo UI
 streamlit run app_ui.py
@@ -157,3 +158,12 @@ SUMMARY: {
 }
 QUALITY GATE PASSED
 ```
+
+---
+
+## What I'd Do Next
+
+- **Vector + BM25 hybrid reranking in PostgreSQL:** Enable real `pgvector` HNSW cosine similarity alongside `tsvector` full-text search inside the existing RLS-scoped transaction block (`SET LOCAL app.current_tenant`).
+- **OIDC / JWT claims verification:** Derive `tenant_id` and `role` from verified identity-provider tokens instead of request payload headers.
+- **Automated `postgres` integration job in CI:** Spin up a `pgvector/pgvector:pg16` service container in GitHub Actions so `STORAGE_BACKEND=postgres` RLS policies are tested on every pull request, not only in local Docker Compose.
+- **Adversarial dataset expansion:** Add multi-turn follow-up injection tests and non-English / Hinglish PII redaction cases to `data/eval_dataset.json`.
